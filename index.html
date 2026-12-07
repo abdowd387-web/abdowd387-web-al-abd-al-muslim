@@ -1,0 +1,617 @@
+ﺚ<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العبد المسلم</title>
+  <style>
+    :root {
+      --bg: #0d1411;
+      --card: #15211c;
+      --surface: #1c2c25;
+      --text: #e8f1ec;
+      --muted: #9eb5a8;
+      --accent: #2ea36b;
+      --accent-hover: #238254;
+      --border: #2a3f36;
+    }
+
+    body.light-mode {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --surface: #eef7f2;
+      --text: #1e2d24;
+      --muted: #556b5e;
+      --accent: #1b7a4b;
+      --accent-hover: #145c38;
+      --border: #dce6e0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+      line-height: 1.85;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .app-badge,
+    .theme-btn,
+    button.secondary-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .duaa-box {
+      background: var(--card);
+      border-right: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .duaa-title {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .duaa-text {
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.9;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button.nav-btn,
+    button.action-btn {
+      padding: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    button.nav-btn:hover,
+    button.action-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    #content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 12px;
+      min-height: 160px;
+      text-align: right;
+    }
+
+    .box-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      background: rgba(46, 163, 107, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(46, 163, 107, 0.35);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    select,
+    input[type="text"],
+    input[type="file"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .quran-mushaf {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 21px;
+      line-height: 2.15;
+      text-align: justify;
+    }
+
+    .ayah-num {
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 16px;
+      margin: 0 3px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="app-badge">العبد المسلم • صدقة جارية</div>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">الوضع النهاري ☀️</button>
+    </div>
+
+    <div class="duaa-box">
+      <div class="duaa-title">صدقة جارية</div>
+      <div class="duaa-text">
+        اللهم اغفر لوالدي وارحمه، وعافه واعفُ عنه، وأكرم نزله، ووسّع مدخله، واجعل قبره روضة من رياض الجنة، واجمعنا به في الفردوس الأعلى.
+      </div>
+    </div>
+
+    <div class="menu">
+      <button class="nav-btn" onclick="showSection('quran')">القرآن الكريم</button>
+      <button class="nav-btn" onclick="showSection('hadith')">الأحاديث</button>
+      <button class="nav-btn" onclick="showSection('adhkar')">الأذكار</button>
+      <button class="nav-btn" onclick="showSection('prayer')">مواقيت الصلاة</button>
+      <button class="nav-btn" onclick="showSection('tafseer')">التفسير والريكوردات</button>
+    </div>
+
+    <div id="content">
+      اختر قسماً من الأعلى للبدء.
+    </div>
+  </div>
+
+  <script>
+    function applySavedTheme() {
+      const isLight = localStorage.getItem("abd_theme") === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.textContent = isLight ? "الوضع الليلي 🌙" : "الوضع النهاري ☀️";
+    }
+
+    function toggleTheme() {
+      const nextLight = !document.body.classList.contains("light-mode");
+      localStorage.setItem("abd_theme", nextLight ? "light" : "dark");
+      applySavedTheme();
+    }
+
+    applySavedTheme();
+
+    const builtinSurahs = {
+      1: {
+        name: "سورة الفاتحة",
+        ayahs: [
+          "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "الرَّحْمَٰنِ الرَّحِيمِ",
+          "مَالِكِ يَوْمِ الدِّينِ",
+          "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+          "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+          "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"
+        ]
+      },
+      36: {
+        name: "سورة يس",
+        ayahs: [
+          "يس",
+          "وَالْقُرْآنِ الْحَكِيمِ",
+          "إِنَّكَ لَمِنَ الْمُرْسَلِينَ",
+          "عَلَىٰ صِرَاطٍ مُسْتَقِيمٍ",
+          "تَنزِيلَ الْعَزِيزِ الرَّحِيمِ",
+          "لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ",
+          "لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ",
+          "إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ",
+          "وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ"
+        ]
+      },
+      67: {
+        name: "سورة الملك",
+        ayahs: [
+          "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ",
+          "الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ",
+          "ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ"
+        ]
+      },
+      112: {
+        name: "سورة الإخلاص",
+        ayahs: [
+          "قُلْ هُوَ اللَّهُ أَحَدٌ",
+          "اللَّهُ الصَّمَدُ",
+          "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+          "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"
+        ]
+      },
+      113: {
+        name: "سورة الفلق",
+        ayahs: [
+          "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+          "مِن شَرِّ مَا خَلَقَ",
+          "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+          "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+          "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"
+        ]
+      },
+      114: {
+        name: "سورة الناس",
+        ayahs: [
+          "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+          "مَلِكِ النَّاسِ",
+          "إِلَٰهِ النَّاسِ",
+          "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+          "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+          "مِنَ الْجِنَّةِ وَالنَّاسِ"
+        ]
+      }
+    };
+
+    const surahsList = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const hadithData = [
+      { category: "الإخلاص والنية", title: "الأعمال بالنيات", text: "قال رسول الله ﷺ: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»." },
+      { category: "المداومة", title: "أحب الأعمال إلى الله", text: "قال رسول الله ﷺ: «أحب الأعمال إلى الله أدومها وإن قل»." },
+      { category: "القرآن والفضل", title: "خيركم من تعلم القرآن وعلمه", text: "قال رسول الله ﷺ: «خيركم من تعلم القرآن وعلمه»." },
+      { category: "بر الوالدين", title: "الصدقة الجارية", text: "قال رسول الله ﷺ: «إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له»." },
+      { category: "الذكر والفضل", title: "كلمتان خفيفتان على اللسان", text: "قال رسول الله ﷺ: «كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»." },
+      { category: "الأخلاق والرحمة", title: "الراحمون يرحمهم الرحمن", text: "قال رسول الله ﷺ: «الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء»." }
+    ];
+
+    const adhkarData = [
+      { group: "الصباح والمساء", title: "سيد الاستغفار", text: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.", count: 1 },
+      { group: "الصباح والمساء", title: "التحصين بالله", text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+      { group: "الصباح والمساء", title: "الرضا بالله", text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.", count: 3 },
+      { group: "الاستغفار والتسبيح", title: "التسبيح العظيم", text: "سبحان الله وبحمده، سبحان الله العظيم.", count: 100 },
+      { group: "الاستغفار والتسبيح", title: "الاستغفار والتوبة", text: "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.", count: 3 },
+      { group: "أدعية متنوعة", title: "دعاء الهداية والثبات", text: "يا مقلب القلوب ثبت قلبي على دينك، اللهم إني أسألك الهدى والتقى والعفاف والغنى.", count: 3 }
+    ];
+
+    const tafseerNotesList = [
+      { surah: "سورة الفاتحة", title: "مفتاح الكتاب وعظمة الحمد", text: "تبدأ السورة بالثناء على الله رب العالمين والرحمن الرحيم، وتختتم بطلب الهداية إلى الصراط المستقيم." },
+      { surah: "سورة الملك", title: "كمال القدرة وحسن العمل", text: "تبيّن قدرة الله في خلق السموات والأرض، وأن الحياة والموت اختبار لأحسن الناس عملاً." },
+      { surah: "سورة الإخلاص", title: "توحيد الله الخالص", text: "تقرّر وحدانية الله وتفرّده بالصمدية التي تصمد إليها الخلائق في حوائجها." }
+    ];
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let currentAudioUrl = null;
+    let tasbeehCounter = Number(localStorage.getItem("abd_tasbeeh") || 0);
+
+    function showSection(section) {
+      const box = document.getElementById("content");
+      if (!box) return;
+
+      if (section === "quran") {
+        const savedSurah = Number(localStorage.getItem("abd_quran_surah") || 1);
+        box.innerHTML = `
+          <h3>القرآن الكريم</h3>
+          <p class="muted">السور المدمجة تعمل فوراً، وباقي السور تتحمل وتُحفظ عند توفر الإنترنت.</p>
+          <div class="controls-row">
+            <select id="surah-select" onchange="loadSurah(Number(this.value))">
+              ${surahsList.map((name, idx) => `
+                <option value="${idx + 1}" ${idx + 1 === savedSurah ? "selected" : ""}>
+                  ${idx + 1}. سورة ${name} ${builtinSurahs[idx + 1] ? "(جاهزة)" : ""}
+                </option>
+              `).join("")}
+            </select>
+            <button class="secondary-btn" onclick="loadSurah(Number(document.getElementById('surah-select').value))">🔄 إعادة المحاولة</button>
+          </div>
+          <div id="quran-display" class="quran-mushaf">جاري العرض...</div>
+        `;
+        loadSurah(savedSurah);
+      } else if (section === "hadith") {
+        box.innerHTML = `
+          <h3>الأحاديث النبوية</h3>
+          <div class="controls-row">
+            <input type="text" id="hadith-search" placeholder="ابحث في الأحاديث..." oninput="renderHadith()" />
+          </div>
+          <div id="hadith-list"></div>
+        `;
+        renderHadith();
+      } else if (section === "adhkar") {
+        box.innerHTML = `
+          <h3>الأذكار والتسبيح</h3>
+          <div class="box-item">
+            <div class="item-header">
+              <strong>عداد التسبيح: <span id="tasbeeh-val">${tasbeehCounter}</span></strong>
+              <div class="controls-row" style="margin-top:0;">
+                <button class="action-btn" onclick="addTasbeeh(1)">+1 تسبيح</button>
+                <button class="secondary-btn" onclick="resetTasbeeh()">تصفير</button>
+              </div>
+            </div>
+          </div>
+          <div id="adhkar-list"></div>
+        `;
+        renderAdhkar();
+      } else if (section === "prayer") {
+        box.innerHTML = `
+          <h3>مواقيت الصلاة</h3>
+          <div class="box-item">
+            <select id="city-select" onchange="renderPrayerTimes()">
+              <option value="cairo">القاهرة</option>
+              <option value="alex">الإسكندرية</option>
+              <option value="mansoura">المنصورة / الدلتا</option>
+              <option value="makkah">مكة المكرمة</option>
+              <option value="madinah">المدينة المنورة</option>
+            </select>
+            <div id="prayer-list" style="margin-top:12px;"></div>
+          </div>
+        `;
+        renderPrayerTimes();
+      } else if (section === "tafseer") {
+        box.innerHTML = `
+          <h3>التفسير والريكوردات الصوتية</h3>
+          <div id="tafseer-list">
+            ${tafseerNotesList.map(item => `
+              <div class="box-item">
+                <div class="item-header"><strong>${item.title}</strong><span class="badge">${item.surah}</span></div>
+                <p style="margin:0;">${item.text}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="box-item">
+            <strong>تسجيل وتشغيل ريكورد صوتي</strong>
+            <div class="controls-row">
+              <button class="action-btn" id="rec-start-btn" onclick="startRecording()">🎙️ بدء التسجيل</button>
+              <button class="secondary-btn" id="rec-stop-btn" onclick="stopRecording()" disabled>⏹️ إيقاف</button>
+              <a id="rec-download-link" class="secondary-btn" style="display:none; text-decoration:none;" download="rec-al-abd.webm">⬇️ تحميل الريكورد</a>
+            </div>
+            <p id="rec-status" class="muted" style="margin-top:8px;">الحالة: جاهز</p>
+            <audio id="audio-player" controls></audio>
+            <div style="margin-top:12px;">
+              <label class="muted">أو اختر ملف صوتي من الجهاز:</label><br />
+              <input type="file" accept="audio/*" onchange="loadLocalAudio(event)" />
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderSurahHtml(name, ayahsArray) {
+      const ayahsHtml = ayahsArray
+        .map((txt, idx) => `${txt} <span class="ayah-num">﴿${idx + 1}﴾</span>`)
+        .join(" ");
+      return `
+        <div style="text-align:center; font-weight:bold; font-size:20px; color:var(--accent); margin-bottom:10px;">
+          ${name}
+        </div>
+        <div>${ayahsHtml}</div>
+      `;
+    }
+
+    async function loadSurah(surahNumber) {
+      localStorage.setItem("abd_quran_surah", String(surahNumber));
+      const display = document.getElementById("quran-display");
+      if (!display) return;
+
+      if (builtinSurahs[surahNumber]) {
+        display.innerHTML = renderSurahHtml(builtinSurahs[surahNumber].name, builtinSurahs[surahNumber].ayahs);
+        return;
+      }
+
+      const cacheKey = "abd_surah_v5_" + surahNumber;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        display.innerHTML = cached;
+        return;
+      }
+
+      const surahLabel = surahsList[surahNumber - 1] || ("رقم " + surahNumber);
+      display.innerHTML = `<p class="muted">جاري تحميل سورة ${surahLabel}...</p>`;
+
+      const sources = [
+        {
+          url: `https://api.alquran.cloud/v1/surah/${surahNumber}/quran-uthmani`,
+          parse: (d) => ({
+            name: d?.data?.name,
+            ayahs: d?.data?.ayahs?.map(a => a.text)
+          })
+        },
+        {
+          url: `https://quranapi.pages.dev/api/${surahNumber}.json`,
+          parse: (d) => ({
+            name: d?.surahNameArabicLong || d?.surahNameArabic,
+            ayahs: Array.isArray(d?.arabic1) ? d.arabic1 : null
+          })
+        }
+      ];
+
+      for (const src of sources) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 7000);
+          const res = await fetch(src.url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const parsed = src.parse(data);
+          if (parsed && Array.isArray(parsed.ayahs) && parsed.ayahs.length > 0) {
+            const html = renderSurahHtml(parsed.name || ("سورة " + surahLabel), parsed.ayahs);
+            localStorage.setItem(cacheKey, html);
+            display.innerHTML = html;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      display.innerHTML = `<p class="muted">تعذر تحميل السورة الآن؛ تأكد من وجود إنترنت ثم اضغط «إعادة المحاولة» أو اختر السور الجاهزة.</p>`;
+    }
+
+    function renderHadith() {
+      const q = (document.getElementById("hadith-search")?.value || "").trim();
+      const target = document.getElementById("hadith-list");
+      if (!target) return;
+      const filtered = hadithData.filter(h => !q || h.title.includes(q) || h.text.includes(q) || h.category.includes(q));
+      target.innerHTML = filtered.map(h => `
+        <div class="box-item">
+          <div class="item-header"><strong>${h.title}</strong><span class="badge">${h.category}</span></div>
+          <p style="margin:0;">${h.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderAdhkar() {
+      const target = document.getElementById("adhkar-list");
+      if (!target) return;
+      target.innerHTML = adhkarData.map(a => `
+        <div class="box-item">
+          <div class="item-header"><strong>${a.title}</strong><span class="badge">التكرار: ${a.count}</span></div>
+          <p style="margin:0;">${a.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function addTasbeeh(n) {
+      tasbeehCounter += n;
+      localStorage.setItem("abd_tasbeeh", String(tasbeehCounter));
+      const el = document.getElementById("tasbeeh-val");
+      if (el) el.textContent = String(tasbeehCounter);
+    }
+
+    function resetTasbeeh() {
+      tasbeehCounter = 0;
+      localStorage.setItem("abd_tasbeeh", "0");
+      const el = document.getElementById("tasbeeh-val");
+      if (el) el.textContent = "0";
+    }
+
+    function renderPrayerTimes() {
+      const city = document.getElementById("city-select")?.value || "cairo";
+      const timesByCity = {
+        cairo:    ["الفجر: 05:10 ص", "الشروق: 06:40 ص", "الظهر: 11:48 ص", "العصر: 02:35 م", "المغرب: 04:56 م", "العشاء: 06:18 م"],
+        alex:     ["الفجر: 05:17 ص", "الشروق: 06:48 ص", "الظهر: 11:53 ص", "العصر: 02:38 م", "المغرب: 04:59 م", "العشاء: 06:22 م"],
+        mansoura: ["الفجر: 05:11 ص", "الشروق: 06:42 ص", "الظهر: 11:47 ص", "العصر: 02:33 م", "المغرب: 04:54 م", "العشاء: 06:17 م"],
+        makkah:   ["الفجر: 05:25 ص", "الشروق: 06:45 ص", "الظهر: 12:22 م", "العصر: 03:32 م", "المغرب: 05:38 م", "العشاء: 07:08 م"],
+        madinah:  ["الفجر: 05:31 ص", "الشروق: 06:54 ص", "الظهر: 12:21 م", "العصر: 03:24 م", "المغرب: 05:29 م", "العشاء: 06:59 م"]
+      };
+      const target = document.getElementById("prayer-list");
+      if (target) target.innerHTML = (timesByCity[city] || timesByCity.cairo).map(t => `<div style="padding:4px 0;">• ${t}</div>`).join("");
+    }
+
+    async function startRecording() {
+      const statusEl = document.getElementById("rec-status");
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+          currentAudioUrl = URL.createObjectURL(blob);
+          const player = document.getElementById("audio-player");
+          const dl = document.getElementById("rec-download-link");
+          if (player) { player.src = currentAudioUrl; player.play().catch(() => {}); }
+          if (dl) { dl.href = currentAudioUrl; dl.style.display = "inline-block"; }
+          stream.getTracks().forEach(track => track.stop());
+          if (statusEl) statusEl.textContent = "تم حفظ الريكورد.";
+        };
+        mediaRecorder.start();
+        document.getElementById("rec-start-btn").disabled = true;
+        document.getElementById("rec-stop-btn").disabled = false;
+        if (statusEl) statusEl.textContent = "جاري التسجيل...";
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "تعذر الوصول للميكروفون؛ يمكنك اختيار ملف صوتي من الجهاز.";
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      document.getElementById("rec-start-btn").disabled = false;
+      document.getElementById("rec-stop-btn").disabled = true;
+    }
+
+    function loadLocalAudio(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = URL.createObjectURL(file);
+      const player = document.getElementById("audio-player");
+      if (player) { player.src = currentAudioUrl; player.play().catch(() => {}); }
+      const statusEl = document.getElementById("rec-status");
+      if (statusEl) statusEl.textContent = `تم تحميل الملف: ${file.name}`;
+    }
+  </script>
+</body>
+</html>
